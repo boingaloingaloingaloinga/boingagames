@@ -406,4 +406,5 @@ window.GAMES = [
   { id: 'jsab', name: 'Just Shapes and Beats', url: 'games/jsab/', img: 'images/jsab.webp', genres: ['rhythm', 'action'] },
   { id: 'diablo', name: 'Diablo', url: 'games/diablo/', img: 'images/diablo.jpg', genres: ['rpg', 'retro']},
   { id: 'brotato', name: 'Brotato', url: 'games/brotato/', img: 'images/brotato.jpg', genres: ['shooter', 'adventure']},
+  { id: 'portal1', name: 'Portal', url: 'https://alexboops.github.io/portal-1-port/', img: 'images/portal1.webp', genres: ['shooter', 'adventure'], new:true },
 ];
