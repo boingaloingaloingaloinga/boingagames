@@ -407,4 +407,5 @@ window.GAMES = [
   { id: 'diablo', name: 'Diablo', url: 'games/diablo/', img: 'images/diablo.jpg', genres: ['rpg', 'retro']},
   { id: 'brotato', name: 'Brotato', url: 'games/brotato/', img: 'images/brotato.jpg', genres: ['shooter', 'adventure']},
   { id: 'portal1', name: 'Portal', url: 'https://alexboops.github.io/portal-1-port/', img: 'images/portal1.webp', genres: ['shooter', 'adventure'], new:true },
+  { id: 'nfsps', name: 'Need For Speed Prostreet', url: 'games/nfsps/', img: 'images/nfsps.webp', genres: ['racing', 'retro'], new:true },
 ];
