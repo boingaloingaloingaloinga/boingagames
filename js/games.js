@@ -407,5 +407,5 @@ window.GAMES = [
   { id: 'diablo', name: 'Diablo', url: 'games/diablo/', img: 'images/diablo.jpg', genres: ['rpg', 'retro']},
   { id: 'brotato', name: 'Brotato', url: 'games/brotato/', img: 'images/brotato.jpg', genres: ['shooter', 'adventure']},
   { id: 'portal1', name: 'Portal', url: 'https://alexboops.github.io/portal-1-port/', img: 'images/portal1.webp', genres: ['shooter', 'adventure'], new:true },
-  { id: 'nfsps', name: 'Need For Speed Prostreet', url: 'games/nfsps/', img: 'images/nfsps.webp', genres: ['racing', 'retro'], new:true },
+  { id: 'nfsps', name: 'Need For Speed Prostreet', url: 'https://uvindusl.github.io/NFSProStreet_online/test/play.html?wasm=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2Fprostreet.wasm&database=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2F&manifest=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2Fdata-manifest.json&pages=40960&pool=32&preopen=.&savepreopen=%2Fsavedata&save=prostreet-save&gpu=1&arg=artifacts%2Fnfs.exe.unpacked&net=RyanCooper&env=PROSTREET_GPU%3D1', img: 'images/nfsps.webp', genres: ['racing', 'retro'], new:true },
 ];
