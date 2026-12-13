@@ -426,6 +426,7 @@
 
 /* ---------- Halloween tweaks ---------- */
 body.halloween .acct-cta, body.halloween .acct-me, body.halloween .acct-icon-btn { box-shadow: 0 0 10px rgba(255, 117, 24, 0.35); }
+body.holiday .acct-cta, body.holiday .acct-me, body.holiday .acct-icon-btn { box-shadow: 0 0 10px rgba(47, 191, 113, 0.4); }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
