@@ -1,4 +1,4 @@
-/* Themes (incl. limited-time Halloween). applyTheme(name) is global so secret codes can use it. */
+/* Themes (incl. limited-time Halloween and Holiday). applyTheme(name) is global so secret codes can use it. */
 const themesSection = document.getElementById('themes');
 const toggleThemesBtn = document.getElementById('toggle-themes-btn');
 const backgroundUpload = document.getElementById('background-upload');
@@ -124,6 +124,73 @@ function checkHalloween() {
   } catch (e) {}
 }
 
+/* ---------- Holiday (limited-time: Dec 14 – Dec 25) ----------
+   Works like Halloween: it turns itself on the first visit in that window each year,
+   and anyone who visited during it keeps the theme in their list afterwards. */
+const HOLIDAY_UNLOCKED_KEY = 'holiday.unlocked';
+const HOLIDAY_AUTO_YEAR_KEY = 'holiday.autoYear';
+const holidayBtn = document.getElementById('holiday-theme-btn');
+const HOLIDAY_QUOTE = '"Ho-ho-hoingaloingaloinga!"';
+
+function isHolidayWindow(date) {
+  return date.getMonth() === 11 && date.getDate() >= 14 && date.getDate() <= 25;
+}
+
+function showHolidayButton() {
+  if (!holidayBtn) return;
+  holidayBtn.hidden = false;
+  const mh = themesSection.style.maxHeight;
+  if (mh && mh !== '0px') themesSection.style.maxHeight = themesSection.scrollHeight + 'px';
+}
+
+function startHoliday() {
+  document.body.classList.add('holiday');
+
+  if (!document.getElementById('holiday-font')) {
+    const l = document.createElement('link');
+    l.id = 'holiday-font';
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap';
+    document.head.appendChild(l);
+  }
+
+  const quote = document.querySelector('p.quote');
+  if (quote) {
+    if (!quote.dataset.orig) quote.dataset.orig = quote.textContent;
+    quote.textContent = HOLIDAY_QUOTE;
+  }
+
+  if (!document.getElementById('holidayFX')) {
+    const fx = document.createElement('div');
+    fx.id = 'holidayFX';
+    fx.innerHTML = '<div class="hd-glow"></div>';
+    document.body.appendChild(fx);
+  }
+}
+
+function clearHoliday() {
+  document.body.classList.remove('holiday');
+  const fx = document.getElementById('holidayFX');
+  if (fx) fx.remove();
+  const quote = document.querySelector('p.quote');
+  if (quote && quote.dataset.orig) quote.textContent = quote.dataset.orig;
+}
+
+function checkHoliday() {
+  const now = new Date();
+  if (!isHolidayWindow(now)) return;
+  const year = String(now.getFullYear());
+  try {
+    localStorage.setItem(HOLIDAY_UNLOCKED_KEY, 'true');   // permanent unlock
+    showHolidayButton();
+    if (localStorage.getItem(HOLIDAY_AUTO_YEAR_KEY) !== year) {
+      localStorage.setItem(HOLIDAY_AUTO_YEAR_KEY, year); // only auto-activate once per year
+      localStorage.setItem('selectedTheme', 'holiday');
+      applyTheme('holiday');
+    }
+  } catch (e) {}
+}
+
 toggleThemesBtn.addEventListener('click', () => {
   if (themesSection.style.maxHeight === '0px' || themesSection.style.maxHeight === '') {
     themesSection.style.maxHeight = themesSection.scrollHeight + 'px';
@@ -144,6 +211,7 @@ function applyTheme(theme) {
   document.body.style.webkitBackgroundClip = '';
   xpWindow.style.display = 'none';
   clearHalloween();
+  clearHoliday();
 
   switch (theme) {
     case 'default':
@@ -231,6 +299,12 @@ function applyTheme(theme) {
       document.body.style.color = '#ff7518';
       startHalloween();
       break;
+    case 'holiday':
+      document.body.style.background = 'linear-gradient(to bottom, #061226 0%, #0d2a4a 55%, #14402f 100%)';
+      document.body.style.backgroundAttachment = 'fixed';
+      document.body.style.color = '#f4f7ff';
+      startHoliday();
+      break;
     case 'custom': {
       const savedCustomBackground = localStorage.getItem('customBackground');
       if (savedCustomBackground) {
@@ -258,6 +332,7 @@ backgroundUpload.addEventListener('change', (event) => {
   const reader = new FileReader();
   reader.onload = function (e) {
     clearHalloween();
+    clearHoliday();
     const dataUrl = e.target.result;
     document.body.style.background = `url('${dataUrl}') no-repeat center center fixed`;
     document.body.style.backgroundSize = '100% 120%';
@@ -268,6 +343,7 @@ backgroundUpload.addEventListener('change', (event) => {
 });
 
 if (localStorage.getItem(HALLOWEEN_UNLOCKED_KEY) === 'true') showHalloweenButton();
+if (localStorage.getItem(HOLIDAY_UNLOCKED_KEY) === 'true') showHolidayButton();
 
 const savedTheme = localStorage.getItem('selectedTheme');
 if (savedTheme) {
@@ -275,5 +351,6 @@ if (savedTheme) {
 }
 
 checkHalloween();                    // auto-activate on first visit in the window
-setInterval(checkHalloween, 30000);  // catches midnight if the tab is already open
+checkHoliday();
+setInterval(() => { checkHalloween(); checkHoliday(); }, 30000);  // catches midnight if the tab is already open
 window.applyTheme = applyTheme;

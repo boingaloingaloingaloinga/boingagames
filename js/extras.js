@@ -3,6 +3,8 @@ document.getElementById('submitRating').onclick = function () {
   const ratingResult = document.getElementById('ratingResult');
   ratingResult.textContent = document.body.classList.contains('halloween')
     ? "Sorry.. these ratings are too SCARY for me to find!"
+    : document.body.classList.contains('holiday')
+    ? "Sorry.. the elves are still counting the ratings! Check back after Christmas.."
     : "Thank you for rating.. You gave us.. Uh.. Hold On.. I need to find the ratings.. Give me a second.. almost got them wait no that's not it.. Hold on.. I think this is wait no.. Maybe is it this one? Nope nope, not ratings.. Give me time to think about this.";
 };
 
