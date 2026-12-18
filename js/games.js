@@ -179,8 +179,8 @@ window.GAMES = [
   { id: 'gold', name: 'Pokemon: Gold', url: 'games/gold/', img: 'images/gold.jpg', genres: ['retro', 'rpg', 'adventure'], randomizer: true },
   { id: 'silver', name: 'Pokemon: Silver', url: 'games/silver/', img: 'images/silver.jpg', genres: ['retro', 'rpg', 'adventure'] },
   { id: 'crystal', name: 'Pokemon: Crystal', url: 'games/crystal/', img: 'images/crystal.png', genres: ['retro', 'rpg', 'adventure'] },
-  { id: 'heartgold', name: 'Pokemon: HeartGold', url: 'games/heartgold/', img: 'images/heartgold.webp', genres: ['retro', 'rpg', 'adventure'] },
-  { id: 'soulsilver', name: 'Pokemon: SoulSilver', url: 'games/soulsilver/', img: 'images/soulsilver.webp', genres: ['retro', 'rpg', 'adventure'] },
+  { id: 'heartgold', name: 'Pokemon: HeartGold', url: 'games/heartgold/', img: 'images/heartgold.webp', genres: ['retro', 'rpg', 'adventure'], new:true },
+  { id: 'soulsilver', name: 'Pokemon: SoulSilver', url: 'games/soulsilver/', img: 'images/soulsilver.webp', genres: ['retro', 'rpg', 'adventure'], new:true },
   { id: 'sapphire', name: 'Pokemon: Sapphire', url: 'games/sapphire/', img: 'images/sapphire.png', genres: ['retro', 'rpg', 'adventure'], randomizer: true },
   { id: 'ruby', name: 'Pokemon: Ruby', url: 'games/ruby/', img: 'images/ruby.jpg', genres: ['retro', 'rpg', 'adventure'] },
   { id: 'emerald', name: 'Pokemon: Emerald', url: 'games/emerald/', img: 'images/emerald.jpg', genres: ['retro', 'rpg', 'adventure'] },
@@ -409,5 +409,5 @@ window.GAMES = [
   { id: 'diablo', name: 'Diablo', url: 'games/diablo/', img: 'images/diablo.jpg', genres: ['rpg', 'retro']},
   { id: 'brotato', name: 'Brotato', url: 'games/brotato/', img: 'images/brotato.jpg', genres: ['shooter', 'adventure']},
   { id: 'portal1', name: 'Portal', url: 'https://alexboops.github.io/portal-1-port/', img: 'images/portal1.webp', genres: ['shooter', 'adventure'], new:true },
-  { id: 'nfsps', name: 'Need For Speed Prostreet', url: 'https://uvindusl.github.io/NFSProStreet_online/test/play.html?wasm=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2Fprostreet.wasm&database=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2F&manifest=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2Fdata-manifest.json&pages=40960&pool=32&preopen=.&savepreopen=%2Fsavedata&save=prostreet-save&gpu=1&arg=artifacts%2Fnfs.exe.unpacked&net=RyanCooper&env=PROSTREET_GPU%3D1', img: 'images/nfsps.webp', genres: ['racing', 'retro'], new:true },
+  { id: 'nfsps', name: 'Need For Speed Prostreet', url: 'https://uvindusl.github.io/NFSProStreet_online/test/play.html?wasm=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2Fprostreet.wasm&database=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2F&manifest=https%3A%2F%2Fpub-97151eb5eb634bdd9dcfea9b34ad0198.r2.dev%2Fdata-manifest.json&pages=40960&pool=32&preopen=.&savepreopen=%2Fsavedata&save=prostreet-save&gpu=1&arg=artifacts%2Fnfs.exe.unpacked&net=RyanCooper&env=PROSTREET_GPU%3D1', img: 'images/nfsps.webp', genres: ['racing', 'retro'] },
 ];
